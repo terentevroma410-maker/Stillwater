@@ -1,0 +1,22 @@
+# Godot cache
+.godot/
+
+# Exported builds
+Build exe/
+Buildweb/
+
+# Windows builds
+*.exe
+*.pck
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Assets with unverified licenses
+/assets/fishers/

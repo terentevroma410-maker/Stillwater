@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/main.tscn" id="1_ocean"]
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="2_menu"]
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("2_menu")
+
+[node name="OceanBackground" parent="." instance=ExtResource("1_ocean")]

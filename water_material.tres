@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dcfj50m7jndrt"]
+
+[ext_resource type="Shader" uid="uid://doq3a2fnppicc" path="res://water.gdshader" id="1_pmio7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pmio7")
+shader_parameter/water_color = Color(0.015686275, 0.039215688, 0.07058824, 1)
+shader_parameter/wave_height = 0.045
+shader_parameter/wave_frequency = 0.075
+shader_parameter/wave_speed = 0.35

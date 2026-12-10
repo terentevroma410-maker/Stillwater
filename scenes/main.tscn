@@ -1,0 +1,441 @@
+[gd_scene format=3 uid="uid://cnn1t5sygvh2l"]
+
+[ext_resource type="Material" uid="uid://dcfj50m7jndrt" path="res://water_material.tres" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://b2i6jyilra8dd" path="res://scripts/game_pause.gd" id="1_tipki"]
+[ext_resource type="Script" uid="uid://bvnpye4i0iwna" path="res://scripts/boat.gd" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://dpbohjd3fklli" path="res://scripts/player_look.gd" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dcdybvaucn7jf" path="res://assets/row.glb" id="4_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://du1h6b82aieef" path="res://assets/boat.glb" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://h5vbgrql82vp" path="res://assets/lantern.glb" id="5_tefeu"]
+[ext_resource type="Script" uid="uid://bec8kdwo8g2dv" path="res://scripts/fishing_controller.gd" id="7_tipki"]
+[ext_resource type="Script" uid="uid://cupbh47gikmcx" path="res://scripts/horror_director.gd" id="9_85g3d"]
+[ext_resource type="Script" uid="uid://j6xdgs3c5bsq" path="res://scripts/ocean_landmarks.gd" id="10_landmarks"]
+[ext_resource type="Script" uid="uid://dy1xx7yedr8nj" path="res://scripts/deep_sea_radar.gd" id="11_radar"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
+sky_top_color = Color(0.02745098, 0.043137256, 0.08235294, 1)
+sky_horizon_color = Color(0.14509805, 0.19215687, 0.25882354, 1)
+sky_curve = 0.28
+sky_energy_multiplier = 0.22
+ground_bottom_color = Color(0.03137255, 0.050980393, 0.09019608, 1)
+ground_horizon_color = Color(0.10980392, 0.16078432, 0.21960784, 1)
+ground_curve = 0.3
+ground_energy_multiplier = 0.2
+
+[sub_resource type="Sky" id="Sky_sugp2"]
+sky_material = SubResource("ProceduralSkyMaterial_0wfyh")
+
+[sub_resource type="Environment" id="Environment_jyhfs"]
+background_mode = 2
+sky = SubResource("Sky_sugp2")
+ambient_light_source = 2
+ambient_light_color = Color(0.2, 0.22, 0.35, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.25
+fog_enabled = true
+fog_light_color = Color(0.31764707, 0.39215687, 0.4862745, 1)
+fog_light_energy = 0.45
+fog_density = 0.065
+fog_sky_affect = 0.3
+fog_depth_curve = 1.2
+fog_depth_begin = 3.0
+fog_depth_end = 28.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.04
+volumetric_fog_albedo = Color(0.039215688, 0.07450981, 0.12156863, 1)
+volumetric_fog_emission = Color(0.039215688, 0.07450981, 0.12156863, 1)
+volumetric_fog_emission_energy = 0.2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tbgi4"]
+size = Vector2(400, 400)
+subdivide_width = 100
+subdivide_depth = 100
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_boat_collision"]
+size = Vector3(2.4, 0.8, 4.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_basket_rings"]
+albedo_color = Color(0.16470589, 0.18039216, 0.2, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="TorusMesh" id="TorusMesh_basket"]
+inner_radius = 0.475
+outer_radius = 0.5
+rings = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dp3eg"]
+size = Vector3(0.6, 0.42, 1.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_85g3d"]
+size = Vector3(0.6, 0.5, 1.05)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choun"]
+content_margin_left = 28.0
+content_margin_top = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 28.0
+bg_color = Color(0.07, 0.06, 0.05, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.25, 0.18, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 5
+shadow_color = Color(0, 0, 0, 0.75)
+shadow_size = 16
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_85g3d"]
+albedo_color = Color(0.8509804, 0.14901961, 0.14901961, 1)
+roughness = 0.25
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_choun"]
+radius = 0.04
+height = 0.16
+radial_segments = 24
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ya4ey"]
+albedo_color = Color(0.9098039, 0.89411765, 0.8509804, 1)
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eb6dy"]
+top_radius = 0.04
+bottom_radius = 0.002
+height = 0.14
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trceg"]
+albedo_color = Color(0.03137255, 0.039215688, 0.050980393, 1)
+metallic = 0.15
+roughness = 0.38
+
+[sub_resource type="TorusMesh" id="TorusMesh_a8y0u"]
+inner_radius = 0.037
+outer_radius = 0.043
+rings = 8
+ring_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jkv2x"]
+albedo_color = Color(0.08627451, 0.09411765, 0.105882354, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jbj1t"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.16
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_muem4"]
+albedo_color = Color(1, 0.33333334, 0, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(1, 0.33333334, 0, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_dp3eg"]
+radius = 0.012
+height = 0.024
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ld40"]
+albedo_color = Color(0.0627451, 0.078431375, 0.09411765, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gqmmt"]
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.12
+radial_segments = 12
+
+[node name="Main" type="Node3D" unique_id=225225393]
+script = ExtResource("1_tipki")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1279370165]
+environment = SubResource("Environment_jyhfs")
+
+[node name="Moonlight" type="DirectionalLight3D" parent="." unique_id=628556182]
+transform = Transform3D(0.9393727, -0.24597983, 0.2388992, 0, 0.6967067, 0.7173561, -0.3428978, -0.6738647, 0.6544673, 0, 0, 0)
+light_color = Color(0.41960785, 0.54901963, 1, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=1146479555]
+material_override = ExtResource("1_o5qli")
+mesh = SubResource("PlaneMesh_tbgi4")
+
+[node name="OceanLandmarks" type="Node3D" parent="." unique_id=1709423772]
+script = ExtResource("10_landmarks")
+
+[node name="Boat" type="CharacterBody3D" parent="." unique_id=2021333572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+collision_layer = 8
+collision_mask = 49
+script = ExtResource("2_sugp2")
+
+[node name="BoatCollision" type="CollisionShape3D" parent="Boat" unique_id=359823320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+shape = SubResource("BoxShape3D_boat_collision")
+
+[node name="Head" type="Node3D" parent="Boat" unique_id=13605597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("3_jyhfs")
+
+[node name="PlayerCamera" type="Camera3D" parent="Boat/Head" unique_id=1351749664]
+current = true
+fov = 76.0
+
+[node name="RodPivot" type="Node3D" parent="Boat/Head/PlayerCamera" unique_id=2128886639]
+transform = Transform3D(-7.656245e-08, -6.075694e-08, -0.9999985, -0.42261836, -0.9062814, 8.742265e-08, -0.906308, 0.422606, 4.3711324e-08, 0.28, -0.42, -0.55)
+
+[node name="RodTip" type="Marker3D" parent="Boat/Head/PlayerCamera/RodPivot" unique_id=1189038155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.489, 0, 0)
+
+[node name="RodModel" parent="Boat/Head/PlayerCamera/RodPivot" unique_id=1497249116 instance=ExtResource("4_o6xl0")]
+transform = Transform3D(0.007999946, 0, 0, 0, 0.008, 0, 0, 0, 0.007999946, -0.714071, -0.84, 0.008637)
+
+[node name="CatchInspectRay" type="RayCast3D" parent="Boat/Head/PlayerCamera" unique_id=1222635563]
+target_position = Vector3(0, 0, -4)
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="BoatModel" parent="Boat" unique_id=816771689 instance=ExtResource("4_tbgi4")]
+
+[node name="LanternLight" type="OmniLight3D" parent="Boat" unique_id=1679024439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -1.42)
+light_color = Color(1, 0.54901963, 0.14117648, 1)
+light_energy = 2.2
+shadow_enabled = true
+shadow_blur = 2.0
+omni_range = 12.0
+
+[node name="LanternModel" parent="Boat" unique_id=1419953387 instance=ExtResource("5_tefeu")]
+transform = Transform3D(1e-07, 0, 0, 0, 1e-07, 0, 0, 0, 1e-07, -0.1, 0.05, -1.42)
+
+[node name="DeepSeaRadar" type="Node3D" parent="Boat" unique_id=727488007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, -0.82)
+visible = false
+script = ExtResource("11_radar")
+
+[node name="FishingController" type="Node3D" parent="Boat" unique_id=194676943]
+script = ExtResource("7_tipki")
+
+[node name="CatchSpawnPoint" type="Marker3D" parent="Boat" unique_id=1268174821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -1.2)
+
+[node name="FishBasket" type="Node3D" parent="Boat" unique_id=2018043279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.08, 0.35)
+
+[node name="Rings" type="Node3D" parent="Boat/FishBasket" unique_id=218704324]
+
+[node name="BottomHoop" type="MeshInstance3D" parent="Boat/FishBasket/Rings" unique_id=1913463886]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1.05, 0, 0.025, 0)
+material_override = SubResource("StandardMaterial3D_basket_rings")
+mesh = SubResource("TorusMesh_basket")
+
+[node name="LowerHoop" type="MeshInstance3D" parent="Boat/FishBasket/Rings" unique_id=1604803924]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1.05, 0, 0.15, 0)
+material_override = SubResource("StandardMaterial3D_basket_rings")
+mesh = SubResource("TorusMesh_basket")
+
+[node name="UpperHoop" type="MeshInstance3D" parent="Boat/FishBasket/Rings" unique_id=2092154727]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1.05, 0, 0.29, 0)
+material_override = SubResource("StandardMaterial3D_basket_rings")
+mesh = SubResource("TorusMesh_basket")
+
+[node name="MouthHoop" type="MeshInstance3D" parent="Boat/FishBasket/Rings" unique_id=1726479671]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1.05, 0, 0.42, 0)
+material_override = SubResource("StandardMaterial3D_basket_rings")
+mesh = SubResource("TorusMesh_basket")
+
+[node name="NetMesh" type="MeshInstance3D" parent="Boat/FishBasket" unique_id=2014016373]
+cast_shadow = 0
+
+[node name="CatchZone" type="Area3D" parent="Boat/FishBasket" unique_id=425955969]
+collision_layer = 4
+collision_mask = 0
+
+[node name="BasketCollision" type="CollisionShape3D" parent="Boat/FishBasket/CatchZone" unique_id=1034488090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+shape = SubResource("BoxShape3D_dp3eg")
+
+[node name="BasketLight" type="OmniLight3D" parent="Boat/FishBasket" unique_id=462586093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(1, 0.6666667, 0.33333334, 1)
+light_energy = 1.2
+omni_range = 2.5
+
+[node name="BasketInspectArea" type="Area3D" parent="Boat/FishBasket" unique_id=1370083425]
+collision_layer = 2
+collision_mask = 0
+
+[node name="InspectionShape" type="CollisionShape3D" parent="Boat/FishBasket/BasketInspectArea" unique_id=525230108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_85g3d")
+
+[node name="FishingUI" type="CanvasLayer" parent="." unique_id=444081715]
+
+[node name="Root" type="Control" parent="FishingUI" unique_id=1782253435]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Crosshair" type="ColorRect" parent="FishingUI/Root" unique_id=21417949]
+layout_mode = 0
+mouse_filter = 2
+color = Color(0.65882355, 0.7647059, 0.78431374, 0.6)
+
+[node name="CrosshairHorizontal" type="ColorRect" parent="FishingUI/Root/Crosshair" unique_id=1208593597]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 1.0
+offset_right = 9.0
+offset_bottom = 3.0
+color = Color(0.89411765, 0.9254902, 0.9098039, 0.8509804)
+
+[node name="CrosshairVertical" type="ColorRect" parent="FishingUI/Root/Crosshair" unique_id=1270572768]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -5.0
+offset_right = 3.0
+offset_bottom = 9.0
+color = Color(0.89411765, 0.9254902, 0.9098039, 0.8509804)
+
+[node name="CatchInspect" type="Label" parent="FishingUI/Root" unique_id=926090460]
+visible = false
+modulate = Color(0.9019608, 0.8627451, 0.78431374, 1)
+custom_minimum_size = Vector2(600, 32)
+layout_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TensionBar" type="ProgressBar" parent="FishingUI/Root" unique_id=1175508057]
+visible = false
+custom_minimum_size = Vector2(280, 12)
+layout_mode = 0
+mouse_filter = 2
+
+[node name="BasketPanel" type="PanelContainer" parent="FishingUI/Root" unique_id=2017624957]
+visible = false
+custom_minimum_size = Vector2(460, 540)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -270.0
+offset_right = 230.0
+offset_bottom = 270.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_choun")
+
+[node name="BasketContent" type="VBoxContainer" parent="FishingUI/Root/BasketPanel" unique_id=226790126]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BasketTitle" type="Label" parent="FishingUI/Root/BasketPanel/BasketContent" unique_id=1401967608]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784314, 0.8352941, 0.75686276, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="HeaderDivider" type="HSeparator" parent="FishingUI/Root/BasketPanel/BasketContent" unique_id=1203310289]
+layout_mode = 2
+
+[node name="BasketScroll" type="ScrollContainer" parent="FishingUI/Root/BasketPanel/BasketContent" unique_id=664405686]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BasketRows" type="VBoxContainer" parent="FishingUI/Root/BasketPanel/BasketContent/BasketScroll" unique_id=1196024174]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="FooterDivider" type="HSeparator" parent="FishingUI/Root/BasketPanel/BasketContent" unique_id=128392500]
+layout_mode = 2
+
+[node name="BasketTotalRow" type="HBoxContainer" parent="FishingUI/Root/BasketPanel/BasketContent" unique_id=1453127411]
+layout_mode = 2
+
+[node name="BasketTotalWeight" type="Label" parent="FishingUI/Root/BasketPanel/BasketContent/BasketTotalRow" unique_id=961713872]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8117647, 0.77254903, 0.7058824, 1)
+theme_override_font_sizes/font_size = 19
+
+[node name="BasketTotalValue" type="Label" parent="FishingUI/Root/BasketPanel/BasketContent/BasketTotalRow" unique_id=1189827191]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.53333336, 0.23137255, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 2
+
+[node name="BasketBestRecord" type="Label" parent="FishingUI/Root/BasketPanel/BasketContent" unique_id=1082146138]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.68, 0.35, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="BasketCloseHint" type="Label" parent="FishingUI/Root/BasketPanel/BasketContent" unique_id=1998201178]
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8117647, 0.77254903, 0.7058824, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="Bobber" type="Node3D" parent="." unique_id=2140756449]
+visible = false
+
+[node name="BobberLight" type="OmniLight3D" parent="Bobber" unique_id=1467003452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+light_color = Color(0.8509804, 0.29411766, 0.33333334, 1)
+light_energy = 0.55
+omni_range = 3.5
+
+[node name="UpperBody" type="MeshInstance3D" parent="Bobber" unique_id=717113517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+material_override = SubResource("StandardMaterial3D_85g3d")
+mesh = SubResource("CapsuleMesh_choun")
+
+[node name="LowerBody" type="MeshInstance3D" parent="Bobber" unique_id=563655292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0)
+material_override = SubResource("StandardMaterial3D_ya4ey")
+mesh = SubResource("CylinderMesh_eb6dy")
+
+[node name="TrimRing" type="MeshInstance3D" parent="Bobber" unique_id=1058258998]
+material_override = SubResource("StandardMaterial3D_trceg")
+mesh = SubResource("TorusMesh_a8y0u")
+
+[node name="Antenna" type="MeshInstance3D" parent="Bobber" unique_id=2061385704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+material_override = SubResource("StandardMaterial3D_jkv2x")
+mesh = SubResource("CylinderMesh_jbj1t")
+
+[node name="AntennaTip" type="MeshInstance3D" parent="Bobber" unique_id=1576805625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+material_override = SubResource("StandardMaterial3D_muem4")
+mesh = SubResource("SphereMesh_dp3eg")
+
+[node name="Keel" type="MeshInstance3D" parent="Bobber" unique_id=2045596209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+material_override = SubResource("StandardMaterial3D_0ld40")
+mesh = SubResource("CylinderMesh_gqmmt")
+
+[node name="FishingLine" type="MeshInstance3D" parent="." unique_id=1137401709]
+
+[node name="HorrorDirector" type="Node" parent="." unique_id=70491804]
+script = ExtResource("9_85g3d")
